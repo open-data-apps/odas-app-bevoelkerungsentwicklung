@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.29.0 - 2026-12-03
+- FEAT: Jahrestabellen werden gelesen (Spalte „Jahr“ + eine Spalte je Kennzahl, z. B. opendata.readi.de). Jede Kennzahl wird ein Thema; Tabelle ohne Monatsspalte, Diagramm „Jahreswert“. Daten mit Feld `WERT` (München) laufen unverändert.
+- FIX: Die Quellenzeile nennt bei fremden Quellen nicht mehr das Statistische Amt München, sondern verlinkt `urlDaten` bzw. den Portal-Host.
+
 ## 1.28.16 - 2026-11-03
 - DOCS: Lizenztexte der mitgelieferten Bibliotheken ergänzt: `app/vendor/THIRD-PARTY-NOTICES.md` nennt Version, Herkunft und Lizenz je Bibliothek, liegt im Lieferpaket (`make zip`) und ist im README-Abschnitt „Lizenz“ verlinkt. Keine Änderung an App-Code oder Konfiguration.
 

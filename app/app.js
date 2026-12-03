@@ -416,6 +416,48 @@ function formatMonat(jjjjmm) {
   return name ? `${name} ${m[1]}` : "";
 }
 
+// Jahrestabellen (z. B. opendata.readi.de: Spalte „Jahr“ + eine Spalte je
+// Kennzahl) in die Münchner Langform umwandeln: jede Kennzahl wird ein Thema.
+// Daten mit Feld WERT oder ohne Jahr-Spalte bleiben unverändert (gleiches Objekt).
+function breiteTabelleZuLang(result) {
+  const ids = (result.fields || []).map((f) => f.id);
+  const jahrFeld = ids.find((id) => /^jahr$/i.test(id));
+  if (ids.includes("WERT") || !jahrFeld) return result;
+  const kennzahlen = ids.filter((id) => id !== "_id" && id !== "_full_text" && id !== jahrFeld);
+  const records = [];
+  (result.records || []).forEach((r) => {
+    const jahr = String(r[jahrFeld] ?? "").trim();
+    kennzahlen.forEach((k) => records.push({
+      MONATSZAHL: k,
+      AUSPRAEGUNG: "insgesamt",
+      JAHR: jahr,
+      MONAT: /^\d{4}$/.test(jahr) ? jahr + "12" : "",
+      WERT: r[k],
+    }));
+  });
+  const fields = ["MONATSZAHL", "AUSPRAEGUNG", "JAHR", "MONAT", "WERT"].map((id) => ({ id }));
+  return { ...result, records, fields, jahresTabelle: true };
+}
+
+// Quellenzeile unter dem Titel: München wie bisher, andere Quellen mit Link
+// auf urlDaten (nur http/https) bzw. die Herkunft der API-URL.
+function quellenzeileHtml(configdata, apiurl) {
+  let api = null;
+  try { api = new URL(apiurl); } catch (e) { api = null; }
+  if (api && api.hostname === "opendata.muenchen.de") {
+    return `Quelle: Statistisches Amt München &mdash;
+        <a href="https://opendata.muenchen.de/dataset/monatszahlen-bevoelkerung"
+           target="_blank" rel="noopener">opendata.muenchen.de</a> &mdash;
+        Lizenz: <a href="https://www.govdata.de/dl-de/by-2-0"
+           target="_blank" rel="noopener">dl-by-de/2.0</a>`;
+  }
+  const urlDaten = String((configdata && configdata.urlDaten) || "").trim();
+  const link = /^https?:\/\//i.test(urlDaten) ? urlDaten : api ? api.origin : "";
+  if (!link) return "";
+  const host = api ? api.hostname : link;
+  return `Quelle: <a href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(host)}</a>`;
+}
+
 // ── Hilfsfunktion: Ist ein String JSON? ───────────────────────────────────
 function looksLikeJson(text) {
   const t = String(text).trim();
@@ -809,11 +851,7 @@ function app(configdata = {}, enclosingHtmlDivElement) {
     <div class="container-fluid py-3">
       <h2 class="mb-1">${escapeHtml(titel)}</h2>
       <p class="text-muted small mb-1">
-        Quelle: Statistisches Amt München &mdash;
-        <a href="https://opendata.muenchen.de/dataset/monatszahlen-bevoelkerung"
-           target="_blank" rel="noopener">opendata.muenchen.de</a> &mdash;
-        Lizenz: <a href="https://www.govdata.de/dl-de/by-2-0"
-           target="_blank" rel="noopener">dl-by-de/2.0</a>
+        ${quellenzeileHtml(configdata, apiurl)}
       </p>
       <div id="be-datenstand-wrap-${beUid}"></div>
 
@@ -891,6 +929,8 @@ function app(configdata = {}, enclosingHtmlDivElement) {
   }
 
   function processRecords(json) {
+    json = { ...json, result: breiteTabelleZuLang(json.result) };
+    const jahresTabelle = json.result.jahresTabelle === true;
     const warning = enclosingHtmlDivElement.querySelector(`#be-ladehinweis-${beUid}`);
     if (warning) warning.innerHTML = json.result.ladeHinweis
       ? '<div class="alert alert-warning" role="alert">' + escapeHtml(json.result.ladeHinweis) + '</div>' : '';
@@ -898,7 +938,8 @@ function app(configdata = {}, enclosingHtmlDivElement) {
     const allFields = json.result.fields
       .map((f) => f.id)
       .filter((f) => f !== "_full_text");
-    const visibleFields = getVisibleFields(allFields);
+    const visibleFields = getVisibleFields(allFields)
+      .filter((f) => !(jahresTabelle && f === "MONAT"));
     let currentPage = 1;
 
     if (!records || !records.length) {
@@ -999,7 +1040,7 @@ function app(configdata = {}, enclosingHtmlDivElement) {
           </table>
         </div>`;
 
-      const letzterMonat = letzterVeroeffentlichterMonat(data);
+      const letzterMonat = jahresTabelle ? "" : letzterVeroeffentlichterMonat(data);
       enclosingHtmlDivElement.querySelector(
         `#odas-count-${beUid}`,
       ).textContent = `${data.length} Datensätze.` + (letzterMonat
@@ -1127,7 +1168,7 @@ function app(configdata = {}, enclosingHtmlDivElement) {
               labels,
               datasets: [
                 {
-                  label: bewegung ? "Jahressumme" : "Letzter Monatsstand im Jahr",
+                  label: jahresTabelle ? "Jahreswert" : bewegung ? "Jahressumme" : "Letzter Monatsstand im Jahr",
                   data: werte,
                   borderColor: "rgba(13,110,253,1)",
                   backgroundColor: "rgba(13,110,253,0.1)",
