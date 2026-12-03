@@ -1,6 +1,7 @@
 # Changelog
 
-## 1.29.0 - 2026-12-03
+## 1.30.0 - 2026-12-03
+- DOCS: Versionsnummer 1.29.0 übersprungen, weil im Store bereits eine andere 1.29.0 auftauchte (Befund F-103).
 - FEAT: Jahrestabellen werden gelesen (Spalte „Jahr“ mit einer Zeile je Jahr + eine Spalte je Kennzahl, z. B. opendata.readi.de); Tabellen mit mehrfach vorkommendem Jahr bleiben unverändert. Jede Kennzahl wird ein Thema; Tabelle ohne Monatsspalte, Diagramm „Jahreswert“. Daten mit Feld `WERT` (München) laufen unverändert.
 - FIX: Die Quellenzeile nennt bei fremden Quellen nicht mehr das Statistische Amt München, sondern verlinkt `urlDaten` bzw. den Portal-Host.
 
