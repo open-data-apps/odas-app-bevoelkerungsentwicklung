@@ -71,3 +71,11 @@ test("Quellenzeile: unsichere urlDaten fällt auf Herkunft der API-URL zurück",
   assert.doesNotMatch(h, /javascript:/);
   assert.match(h, /href="https:\/\/opendata\.readi\.de"/);
 });
+
+test("Langtabelle mit Jahr (Jahr mehrfach, z. B. je Stadtteil) bleibt unverändert", () => {
+  const r = { records: [
+      { _id: 1, Jahr: "2023", Stadtteil: "Kernstadt", Anzahl: "12" },
+      { _id: 2, Jahr: "2023", Stadtteil: "Bruchhausen", Anzahl: "5" }],
+    fields: [{ id: "_id" }, { id: "Jahr" }, { id: "Stadtteil" }, { id: "Anzahl" }] };
+  assert.equal(ctx.breiteTabelleZuLang(r), r);
+});

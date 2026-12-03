@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.29.0 - 2026-12-03
-- FEAT: Jahrestabellen werden gelesen (Spalte „Jahr“ + eine Spalte je Kennzahl, z. B. opendata.readi.de). Jede Kennzahl wird ein Thema; Tabelle ohne Monatsspalte, Diagramm „Jahreswert“. Daten mit Feld `WERT` (München) laufen unverändert.
+- FEAT: Jahrestabellen werden gelesen (Spalte „Jahr“ mit einer Zeile je Jahr + eine Spalte je Kennzahl, z. B. opendata.readi.de); Tabellen mit mehrfach vorkommendem Jahr bleiben unverändert. Jede Kennzahl wird ein Thema; Tabelle ohne Monatsspalte, Diagramm „Jahreswert“. Daten mit Feld `WERT` (München) laufen unverändert.
 - FIX: Die Quellenzeile nennt bei fremden Quellen nicht mehr das Statistische Amt München, sondern verlinkt `urlDaten` bzw. den Portal-Host.
 
 ## 1.28.16 - 2026-11-03

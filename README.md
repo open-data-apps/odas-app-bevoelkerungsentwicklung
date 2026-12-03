@@ -38,7 +38,7 @@ Datensätze mit folgenden Kernfeldern (weitere Felder sind zulässig):
 | `JAHR`        | Jahr der Beobachtung               |
 | `WERT`        | Numerischer Wert (für den Jahreswert im Chart) |
 
-Auch Jahrestabellen (Spalte „Jahr“ + eine Spalte je Kennzahl, z. B. aus opendata.readi.de) werden gelesen; jede Kennzahl wird ein Thema, die Werte gelten als Jahreswerte. Die Quellenzeile verlinkt dann `urlDaten` (oder den Portal-Host) statt München.
+Auch Jahrestabellen (Spalte „Jahr“ mit einer Zeile je Jahr + eine Spalte je Kennzahl, z. B. aus opendata.readi.de) werden gelesen; jede Kennzahl wird ein Thema, die Werte gelten als Jahreswerte. Die Quellenzeile verlinkt dann `urlDaten` (oder den Portal-Host) statt München.
 
 ---
 

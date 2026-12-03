@@ -262,7 +262,7 @@
     "apiurls": {
       "label": "URLs zu Datenressourcen",
       "category": "datenherkunft",
-      "hilfe": "Diese App benötigt eine „Tabellen-API mit Daten-ID“ (direkte Tabellen-Abfrage, enthält eine Daten-ID / resource_id). Kopieren Sie im Portal bei der gewünschten Tabelle den Link „API → datastore_search“ – er enthält „resource_id“. Nicht die normale Datensatzseite (/dataset/…). Beispiel: https://opendata.muenchen.de/api/3/action/datastore_search?resource_id=2252dc7c-265b-4f21-aa0e-b602c30cb85f&limit=100. Auch Jahrestabellen (Spalte „Jahr“ + eine Spalte je Kennzahl) werden gelesen; jede Kennzahl wird ein Thema. Diese App funktioniert nur mit diesem Typ.",
+      "hilfe": "Diese App benötigt eine „Tabellen-API mit Daten-ID“ (direkte Tabellen-Abfrage, enthält eine Daten-ID / resource_id). Kopieren Sie im Portal bei der gewünschten Tabelle den Link „API → datastore_search“ – er enthält „resource_id“. Nicht die normale Datensatzseite (/dataset/…). Beispiel: https://opendata.muenchen.de/api/3/action/datastore_search?resource_id=2252dc7c-265b-4f21-aa0e-b602c30cb85f&limit=100. Auch Jahrestabellen (Spalte „Jahr“ mit einer Zeile je Jahr + eine Spalte je Kennzahl) werden gelesen; jede Kennzahl wird ein Thema. Diese App funktioniert nur mit diesem Typ.",
       "typ": "array",
       "format": {
         "typ": "url",

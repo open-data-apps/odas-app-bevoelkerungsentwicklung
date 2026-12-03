@@ -418,11 +418,14 @@ function formatMonat(jjjjmm) {
 
 // Jahrestabellen (z. B. opendata.readi.de: Spalte „Jahr“ + eine Spalte je
 // Kennzahl) in die Münchner Langform umwandeln: jede Kennzahl wird ein Thema.
-// Daten mit Feld WERT oder ohne Jahr-Spalte bleiben unverändert (gleiches Objekt).
+// Daten mit Feld WERT, ohne Jahr-Spalte oder mit mehrfach vorkommenden Jahren
+// (Langtabelle, z. B. je Stadtteil) bleiben unverändert (gleiches Objekt).
 function breiteTabelleZuLang(result) {
   const ids = (result.fields || []).map((f) => f.id);
   const jahrFeld = ids.find((id) => /^jahr$/i.test(id));
   if (ids.includes("WERT") || !jahrFeld) return result;
+  const jahre = (result.records || []).map((r) => String(r[jahrFeld] ?? "").trim());
+  if (new Set(jahre).size !== jahre.length) return result;
   const kennzahlen = ids.filter((id) => id !== "_id" && id !== "_full_text" && id !== jahrFeld);
   const records = [];
   (result.records || []).forEach((r) => {
