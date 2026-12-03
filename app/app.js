@@ -439,6 +439,11 @@ function breiteTabelleZuLang(result) {
   return { ...result, records, fields, jahresTabelle: true };
 }
 
+function safeHttpUrl(value) {
+  const s = String(value || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+
 // Quellenzeile unter dem Titel: München wie bisher, andere Quellen mit Link
 // auf urlDaten (nur http/https) bzw. die Herkunft der API-URL.
 function quellenzeileHtml(configdata, apiurl) {
@@ -451,8 +456,7 @@ function quellenzeileHtml(configdata, apiurl) {
         Lizenz: <a href="https://www.govdata.de/dl-de/by-2-0"
            target="_blank" rel="noopener">dl-by-de/2.0</a>`;
   }
-  const urlDaten = String((configdata && configdata.urlDaten) || "").trim();
-  const link = /^https?:\/\//i.test(urlDaten) ? urlDaten : api ? api.origin : "";
+  const link = safeHttpUrl(configdata && configdata.urlDaten) || safeHttpUrl(api ? api.origin : "");
   if (!link) return "";
   const host = api ? api.hostname : link;
   return `Quelle: <a href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(host)}</a>`;

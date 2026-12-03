@@ -17,7 +17,7 @@ function funktion(name) {
   return src.slice(start, end);
 }
 const ctx = vm.createContext({ URL });
-vm.runInContext(["parseWert", "jahresWerte", "breiteTabelleZuLang", "quellenzeileHtml", "escapeHtml"].map(funktion).join("\n"), ctx);
+vm.runInContext(["parseWert", "jahresWerte", "breiteTabelleZuLang", "quellenzeileHtml", "escapeHtml", "safeHttpUrl"].map(funktion).join("\n"), ctx);
 // Objekte aus dem vm haben fremde Prototypen; für deepEqual in normale Objekte umwandeln.
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
